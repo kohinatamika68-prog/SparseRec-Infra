@@ -1,0 +1,144 @@
+{
+  "framework_mapping": "AgentTeams design basis; local runner is a reference implementation",
+  "agents": [
+    {
+      "name": "FeedbackQualityAgent",
+      "role": "稀疏反馈分析",
+      "capabilities": [
+        "校验数据模式与授权声明",
+        "统计曝光和正反馈稀疏度",
+        "生成可复现模拟数据"
+      ],
+      "inputs": [
+        "反馈数据快照",
+        "模拟场景配置"
+      ],
+      "outputs": [
+        "数据清单",
+        "稀疏度摘要",
+        "哈希证据"
+      ],
+      "dependencies": [
+        "SparseFeedbackAuditSkill"
+      ],
+      "decision_boundary": "不训练生产模型，不审批发布；真实数据必须先完成授权和脱敏。",
+      "trace": "记录数据模式、随机种子、稀疏度和产物路径。"
+    },
+    {
+      "name": "LifecycleClassificationAgent",
+      "role": "生命周期分类评测",
+      "capabilities": [
+        "计算 Macro-F1",
+        "输出分类别指标",
+        "输出混淆矩阵"
+      ],
+      "inputs": [
+        "真实标签",
+        "稳定基线预测",
+        "候选预测"
+      ],
+      "outputs": [
+        "分类评测结果",
+        "候选与基线差值"
+      ],
+      "dependencies": [
+        "LifecycleClassificationEvaluationSkill"
+      ],
+      "decision_boundary": "分类提分不能单独推出整体模型可上线。",
+      "trace": "记录评测口径、样本数和指标差值。"
+    },
+    {
+      "name": "RecommendationAgent",
+      "role": "商品推荐分群评测",
+      "capabilities": [
+        "计算 Recall@K、NDCG@K、HitRate@K 和覆盖率",
+        "评估新用户、长尾商品和复购场景"
+      ],
+      "inputs": [
+        "相关商品",
+        "稳定基线排序",
+        "候选排序",
+        "训练期分群特征"
+      ],
+      "outputs": [
+        "总体与分群推荐指标",
+        "样本充分性状态"
+      ],
+      "dependencies": [
+        "SegmentedRecommendationEvaluationSkill"
+      ],
+      "decision_boundary": "不根据单一总体指标覆盖受保护分群结果。",
+      "trace": "记录分群规则、样本数、K 值和指标。"
+    },
+    {
+      "name": "CrossTaskEvaluationAgent",
+      "role": "跨任务负迁移筛查",
+      "capabilities": [
+        "对齐同一数据切分上的分类与推荐结果",
+        "识别分类改善且推荐分群退化的风险信号"
+      ],
+      "inputs": [
+        "分类评测",
+        "推荐评测",
+        "门禁策略"
+      ],
+      "outputs": [
+        "风险信号",
+        "受损分群",
+        "消融实验建议"
+      ],
+      "dependencies": [
+        "NegativeTransferScreeningSkill"
+      ],
+      "decision_boundary": "仅作 screening，不作因果证明；因果判断需要额外消融和线上验证。",
+      "trace": "记录阈值、受损分群、证据等级和因果边界。"
+    },
+    {
+      "name": "ReleaseGovernanceAgent",
+      "role": "发布门禁、灰度与回滚规划",
+      "capabilities": [
+        "阻断整体替换",
+        "生成仅分类模块 5% 灰度计划",
+        "生成回滚触发条件和动作"
+      ],
+      "inputs": [
+        "风险信号",
+        "门禁策略",
+        "候选组件清单"
+      ],
+      "outputs": [
+        "发布决定",
+        "灰度计划",
+        "回滚计划"
+      ],
+      "dependencies": [
+        "ReleaseGateAndRollbackSkill"
+      ],
+      "decision_boundary": "只生成计划；真实发布必须由具备权限的责任人审批和执行。",
+      "trace": "记录策略版本、门禁理由、审批要求和回滚目标。"
+    },
+    {
+      "name": "KnowledgeEvidenceAgent",
+      "role": "实验知识与证据沉淀",
+      "capabilities": [
+        "保存结构化 Trace",
+        "维护实验记录",
+        "生成产物哈希和演示报告"
+      ],
+      "inputs": [
+        "数据、评测、门禁和灰度产物"
+      ],
+      "outputs": [
+        "SQLite 实验记录",
+        "Trace",
+        "共享状态",
+        "完整性清单"
+      ],
+      "dependencies": [
+        "ExperimentEvidenceMemorySkill"
+      ],
+      "decision_boundary": "不写入未授权数据或密钥，不把模拟证据标记为生产证据。",
+      "trace": "记录实验编号、输入哈希和幂等状态。"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "approved_components": [
+    "lifecycle_classifier"
+  ],
+  "classifier_release": "APPROVED_FOR_SIMULATED_5_PERCENT_CANARY",
+  "data_mode": "synthetic",
+  "human_approval_required": true,
+  "joint_release": "BLOCKED",
+  "next_action": "CLASSIFIER_ONLY_5_PERCENT_CANARY",
+  "policy_version": "sparserec-demo-policy-v1",
+  "production_claim": false,
+  "reasons": [
+    "classification improved while protected recommendation segments regressed"
+  ],
+  "recommender_release": "FROZEN_BASELINE",
+  "safety_note": "The prototype generates a plan only; it does not change real traffic."
+}

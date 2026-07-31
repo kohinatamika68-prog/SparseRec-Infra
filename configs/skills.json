@@ -1,0 +1,136 @@
+{
+  "skills": [
+    {
+      "name": "SparseFeedbackAuditSkill",
+      "type": "自定义 Skill",
+      "usage": "生成或校验稀疏反馈快照并标注数据边界",
+      "inputs": {
+        "scenario": "negative-transfer | safe",
+        "seed": "integer"
+      },
+      "outputs": [
+        "synthetic_bundle.json"
+      ],
+      "call_condition": "新实验启动且输入数据模式、授权状态已明确",
+      "dependencies": [
+        "Python 标准库"
+      ],
+      "failure_handling": "输入非法则停止；不自动回退到真实数据",
+      "security": "默认仅生成模拟数据；真实数据接入需另行审批",
+      "reuse": "可替换为电商或短视频推荐反馈校验适配器"
+    },
+    {
+      "name": "LifecycleClassificationEvaluationSkill",
+      "type": "自定义 Skill",
+      "usage": "独立评测生命周期分类任务",
+      "inputs": {
+        "labels": "string[]",
+        "baseline_predictions": "string[]",
+        "candidate_predictions": "string[]"
+      },
+      "outputs": [
+        "Macro-F1",
+        "分类别 Precision/Recall/F1",
+        "混淆矩阵"
+      ],
+      "call_condition": "标签和两个版本预测齐备",
+      "dependencies": [
+        "metrics.py"
+      ],
+      "failure_handling": "长度不一致或空输入时失败并阻断后续门禁",
+      "security": "不接收姓名、手机号等直接身份信息",
+      "reuse": "可用于任意多分类候选与基线对比"
+    },
+    {
+      "name": "SegmentedRecommendationEvaluationSkill",
+      "type": "自定义 Skill",
+      "usage": "计算总体与受保护分群推荐指标",
+      "inputs": {
+        "cases": "相关商品、排序和训练期分群标记",
+        "k": "positive integer"
+      },
+      "outputs": [
+        "Recall@K",
+        "NDCG@K",
+        "HitRate@K",
+        "Coverage@K",
+        "样本充分性"
+      ],
+      "call_condition": "推荐评测样本和切分前分群特征齐备",
+      "dependencies": [
+        "metrics.py"
+      ],
+      "failure_handling": "样本不足标记 UNVERIFIABLE，不自动视为通过",
+      "security": "分群仅使用脱敏用户标识和训练期统计",
+      "reuse": "可扩展到冷启动、低活跃、地域或内容品类分群"
+    },
+    {
+      "name": "NegativeTransferScreeningSkill",
+      "type": "自定义 Skill",
+      "usage": "发现分类改善但推荐关键分群退化的风险信号",
+      "inputs": {
+        "evaluation": "分类和推荐评测结果",
+        "policy": "版本化阈值策略"
+      },
+      "outputs": [
+        "signal",
+        "failed_segments",
+        "evidence_level",
+        "recommended_action"
+      ],
+      "call_condition": "同一切分和同一候选的分任务评测已完成",
+      "dependencies": [
+        "governance.py"
+      ],
+      "failure_handling": "证据不足时输出 UNVERIFIABLE 并保守阻断",
+      "security": "禁止将相关性筛查表述为因果证明",
+      "reuse": "适用于多任务学习或共享表示模型的发布前检查"
+    },
+    {
+      "name": "ReleaseGateAndRollbackSkill",
+      "type": "自定义 Skill",
+      "usage": "产生整体阻断、组件拆分灰度与回滚计划",
+      "inputs": {
+        "risk": "负迁移风险结果",
+        "policy": "发布策略",
+        "candidate_components": "候选组件列表"
+      },
+      "outputs": [
+        "gate_decision.json",
+        "canary_plan.json",
+        "rollback_plan.json"
+      ],
+      "call_condition": "评测证据和策略版本均可追溯",
+      "dependencies": [
+        "governance.py"
+      ],
+      "failure_handling": "策略缺失、证据缺失或分群不可验证时阻断",
+      "security": "真实高风险动作必须人工审批；本地原型不修改流量",
+      "reuse": "可对接 CI/CD、模型注册表或流量网关"
+    },
+    {
+      "name": "ExperimentEvidenceMemorySkill",
+      "type": "自定义 Skill",
+      "usage": "沉淀实验、Trace、决策和产物完整性证据",
+      "inputs": {
+        "experiment_id": "string",
+        "artifacts": "file paths",
+        "decision": "structured JSON"
+      },
+      "outputs": [
+        "experiments.db",
+        "trace.ndjson",
+        "artifact_manifest.json",
+        "demo_report.md"
+      ],
+      "call_condition": "每次评测和门禁结束",
+      "dependencies": [
+        "sqlite3",
+        "hashlib"
+      ],
+      "failure_handling": "写入失败则标记证据不完整并阻断发布",
+      "security": "不保存密钥；真实数据只保存经授权的摘要或哈希",
+      "reuse": "可迁移到 PostgreSQL、对象存储和可观测后端"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sparserec-infra"
+version = "0.1.0"
+description = "Synthetic, reproducible governance prototype for sparse-feedback recommendation experiments"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "SparseRec Infra Team" }
+]
+dependencies = []
+
+[project.scripts]
+sparserec-infra = "sparserec_infra.cli:main"
+
+[tool.setuptools]
+packages = ["sparserec_infra"]

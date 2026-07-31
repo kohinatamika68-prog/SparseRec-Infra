@@ -1,0 +1,172 @@
+{
+  "classification": {
+    "baseline": {
+      "accuracy": 0.733333,
+      "confusion_matrix": {
+        "active": {
+          "active": 57,
+          "loyal": 7,
+          "new": 0
+        },
+        "loyal": {
+          "active": 0,
+          "loyal": 5,
+          "new": 2
+        },
+        "new": {
+          "active": 39,
+          "loyal": 0,
+          "new": 70
+        }
+      },
+      "macro_f1": 0.670766,
+      "per_class": {
+        "active": {
+          "f1": 0.7125,
+          "precision": 0.59375,
+          "recall": 0.890625,
+          "support": 64
+        },
+        "loyal": {
+          "f1": 0.526316,
+          "precision": 0.416667,
+          "recall": 0.714286,
+          "support": 7
+        },
+        "new": {
+          "f1": 0.773481,
+          "precision": 0.972222,
+          "recall": 0.642202,
+          "support": 109
+        }
+      },
+      "sample_count": 180
+    },
+    "candidate": {
+      "accuracy": 0.877778,
+      "confusion_matrix": {
+        "active": {
+          "active": 56,
+          "loyal": 8,
+          "new": 0
+        },
+        "loyal": {
+          "active": 0,
+          "loyal": 6,
+          "new": 1
+        },
+        "new": {
+          "active": 13,
+          "loyal": 0,
+          "new": 96
+        }
+      },
+      "macro_f1": 0.781858,
+      "per_class": {
+        "active": {
+          "f1": 0.842105,
+          "precision": 0.811594,
+          "recall": 0.875,
+          "support": 64
+        },
+        "loyal": {
+          "f1": 0.571429,
+          "precision": 0.428571,
+          "recall": 0.857143,
+          "support": 7
+        },
+        "new": {
+          "f1": 0.932039,
+          "precision": 0.989691,
+          "recall": 0.880734,
+          "support": 109
+        }
+      },
+      "sample_count": 180
+    },
+    "delta_macro_f1": 0.111092
+  },
+  "data_mode": "synthetic",
+  "metric_boundary": "All values are calculated from generated demo data and are not production performance claims.",
+  "production_claim": false,
+  "recommendation": {
+    "baseline": {
+      "long_tail": {
+        "coverage_at_k": 1.0,
+        "hit_rate_at_k": 0.833333,
+        "k": 5,
+        "ndcg_at_k": 0.525775,
+        "recall_at_k": 0.833333,
+        "sample_count": 126,
+        "status": "PASS"
+      },
+      "new_user": {
+        "coverage_at_k": 1.0,
+        "hit_rate_at_k": 0.844037,
+        "k": 5,
+        "ndcg_at_k": 0.532528,
+        "recall_at_k": 0.844037,
+        "sample_count": 109,
+        "status": "PASS"
+      },
+      "overall": {
+        "coverage_at_k": 1.0,
+        "hit_rate_at_k": 0.855556,
+        "k": 5,
+        "ndcg_at_k": 0.539795,
+        "recall_at_k": 0.855556,
+        "sample_count": 180,
+        "status": "PASS"
+      },
+      "repurchase": {
+        "coverage_at_k": 0.833333,
+        "hit_rate_at_k": 0.842105,
+        "k": 5,
+        "ndcg_at_k": 0.531309,
+        "recall_at_k": 0.842105,
+        "sample_count": 38,
+        "status": "PASS"
+      }
+    },
+    "candidate": {
+      "long_tail": {
+        "coverage_at_k": 1.0,
+        "hit_rate_at_k": 0.444444,
+        "k": 5,
+        "ndcg_at_k": 0.191412,
+        "recall_at_k": 0.444444,
+        "sample_count": 126,
+        "status": "PASS"
+      },
+      "new_user": {
+        "coverage_at_k": 1.0,
+        "hit_rate_at_k": 0.458716,
+        "k": 5,
+        "ndcg_at_k": 0.197558,
+        "recall_at_k": 0.458716,
+        "sample_count": 109,
+        "status": "PASS"
+      },
+      "overall": {
+        "coverage_at_k": 1.0,
+        "hit_rate_at_k": 0.5,
+        "k": 5,
+        "ndcg_at_k": 0.265945,
+        "recall_at_k": 0.5,
+        "sample_count": 180,
+        "status": "PASS"
+      },
+      "repurchase": {
+        "coverage_at_k": 0.844444,
+        "hit_rate_at_k": 0.394737,
+        "k": 5,
+        "ndcg_at_k": 0.170004,
+        "recall_at_k": 0.394737,
+        "sample_count": 38,
+        "status": "PASS"
+      }
+    }
+  },
+  "scenario": "negative-transfer",
+  "seed": 20260730
+}

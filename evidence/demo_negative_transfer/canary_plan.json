@@ -1,0 +1,24 @@
+{
+  "assigned_user_count": 8,
+  "assigned_user_ids": [
+    "user-035",
+    "user-046",
+    "user-049",
+    "user-062",
+    "user-121",
+    "user-133",
+    "user-134",
+    "user-143"
+  ],
+  "assignment_method": "sha256 stable hash bucket",
+  "component": "lifecycle_classifier",
+  "data_mode": "synthetic",
+  "eligible_user_count": 180,
+  "human_approval_required": true,
+  "note": "Synthetic assignment only; no production traffic is modified.",
+  "production_claim": false,
+  "recommender_version": "stable_baseline",
+  "requested_percent": 5,
+  "salt": "sparserec:negative-transfer:20260730",
+  "status": "PLAN_ONLY"
+}

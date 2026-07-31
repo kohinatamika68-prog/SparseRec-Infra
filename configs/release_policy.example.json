@@ -1,0 +1,20 @@
+{
+  "policy_version": "sparserec-demo-policy-v1",
+  "policy_scope": "synthetic demonstration only",
+  "threshold_note": "These thresholds are example governance settings, not industry standards.",
+  "ranking_k": 5,
+  "classification_min_macro_f1_delta": 0.02,
+  "protected_segments": [
+    "new_user",
+    "long_tail",
+    "repurchase"
+  ],
+  "max_recall_at_k_regression": 0.02,
+  "min_segment_samples": 10,
+  "canary_percent": 5,
+  "rollback_triggers": {
+    "classification_macro_f1_delta_below": 0.0,
+    "protected_segment_recall_drop_greater_than": 0.02,
+    "missing_trace_or_human_approval": true
+  }
+}

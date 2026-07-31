@@ -1,0 +1,21 @@
+{
+  "actions": [
+    "stop canary expansion",
+    "restore stable classifier routing",
+    "keep recommender on stable baseline",
+    "write trigger evidence and reviewer decision to the experiment store"
+  ],
+  "approval_boundary": "Execution in a real environment requires an authenticated human approver.",
+  "data_mode": "synthetic",
+  "production_claim": false,
+  "rollback_target": {
+    "lifecycle_classifier": "stable_baseline",
+    "recommender": "stable_baseline"
+  },
+  "status": "READY_PLAN_ONLY",
+  "triggers": {
+    "classification_macro_f1_delta_below": 0.0,
+    "missing_trace_or_human_approval": true,
+    "protected_segment_recall_drop_greater_than": 0.02
+  }
+}

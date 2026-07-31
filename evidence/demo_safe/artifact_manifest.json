@@ -1,0 +1,47 @@
+{
+  "artifacts": {
+    "canary_plan.json": {
+      "sha256": "5110373053502d38c7082f449d34d3729fc32eb034ac6790f83a688f03b42bef",
+      "size_bytes": 576
+    },
+    "demo_report.md": {
+      "sha256": "a0ca75c4ef022f0f7029aa4d5a6e45ba60ee01d58e43b75cac63d14578195871",
+      "size_bytes": 1432
+    },
+    "evaluation.json": {
+      "sha256": "d8af371170c5feab19b912574da801d7f70ff3e99bc614dc007fa3a962bf3e3e",
+      "size_bytes": 4122
+    },
+    "experiments.db": {
+      "sha256": "d580ecf1685cbd223aaa7531ff8f19a89aaec81bedd830551e2b9a49a947406d",
+      "size_bytes": 12288
+    },
+    "gate_decision.json": {
+      "sha256": "4e5e386991ff7df10f6221d63acebef03aa0e32272a237f3b14e8e328daab4b0",
+      "size_bytes": 492
+    },
+    "negative_transfer_risk.json": {
+      "sha256": "6ca69c17f7a84ef654d305beee366d7ef41d89188a82529023faaec8bb7ce95d",
+      "size_bytes": 549
+    },
+    "rollback_plan.json": {
+      "sha256": "06a9c376c385d3e4547342358cbcfcfa7b6f689843caa741ad6ee6de2e8027a5",
+      "size_bytes": 701
+    },
+    "shared_state.json": {
+      "sha256": "0fc573b651b0885803bcdbcdbac6051558f10ceae70df86a3475bfad8186d7b5",
+      "size_bytes": 781
+    },
+    "synthetic_bundle.json": {
+      "sha256": "93ca1a9697b05a7f7a8267ad86fa39fe57025a468de03b89ee7f31b552d6eb55",
+      "size_bytes": 349255
+    },
+    "trace.ndjson": {
+      "sha256": "04e82886cd08e0a956cfa6497b61f5ba0bc48398e402f9673d3b62e1d0142ef6",
+      "size_bytes": 2278
+    }
+  },
+  "data_mode": "synthetic",
+  "hash_algorithm": "sha256",
+  "production_claim": false
+}

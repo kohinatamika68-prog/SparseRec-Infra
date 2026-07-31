@@ -1,0 +1,16 @@
+test_artifact_tampering_is_detected (test_end_to_end.EndToEndTests.test_artifact_tampering_is_detected) ... ok
+test_experiment_store_is_idempotent (test_end_to_end.EndToEndTests.test_experiment_store_is_idempotent) ... ok
+test_negative_transfer_demo_produces_expected_governance_relationship (test_end_to_end.EndToEndTests.test_negative_transfer_demo_produces_expected_governance_relationship) ... ok
+test_safe_demo_does_not_false_positive (test_end_to_end.EndToEndTests.test_safe_demo_does_not_false_positive) ... ok
+test_synthetic_generation_is_reproducible (test_end_to_end.EndToEndTests.test_synthetic_generation_is_reproducible) ... ok
+test_canary_bucket_is_stable (test_governance.GovernanceTests.test_canary_bucket_is_stable) ... ok
+test_canary_plan_never_claims_production_execution (test_governance.GovernanceTests.test_canary_plan_never_claims_production_execution) ... ok
+test_negative_transfer_signal_blocks_joint_release (test_governance.GovernanceTests.test_negative_transfer_signal_blocks_joint_release) ... ok
+test_macro_f1_and_confusion_matrix_are_computed (test_metrics.MetricTests.test_macro_f1_and_confusion_matrix_are_computed) ... ok
+test_ranking_metrics_use_top_k (test_metrics.MetricTests.test_ranking_metrics_use_top_k) ... ok
+test_small_segment_is_unverifiable (test_metrics.MetricTests.test_small_segment_is_unverifiable) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.225s
+
+OK

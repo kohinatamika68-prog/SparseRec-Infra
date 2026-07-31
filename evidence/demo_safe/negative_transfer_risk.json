@@ -1,0 +1,17 @@
+{
+  "causal_claim": false,
+  "classification_delta_macro_f1": 0.123496,
+  "data_mode": "synthetic",
+  "evidence_level": "screening",
+  "failed_segments": [],
+  "interpretation": "This is a reproducible governance risk signal, not a causal proof of multi-task negative transfer.",
+  "production_claim": false,
+  "recommendation_recall_deltas": {
+    "long_tail": 0.047619,
+    "new_user": 0.036697,
+    "repurchase": 0.0
+  },
+  "recommended_action": "continue_standard_validation",
+  "signal": false,
+  "unverifiable_segments": []
+}

@@ -1,0 +1,21 @@
+{
+  "assigned_user_count": 5,
+  "assigned_user_ids": [
+    "user-051",
+    "user-076",
+    "user-118",
+    "user-140",
+    "user-148"
+  ],
+  "assignment_method": "sha256 stable hash bucket",
+  "component": "joint_candidate",
+  "data_mode": "synthetic",
+  "eligible_user_count": 180,
+  "human_approval_required": true,
+  "note": "Synthetic assignment only; no production traffic is modified.",
+  "production_claim": false,
+  "recommender_version": "stable_baseline",
+  "requested_percent": 5,
+  "salt": "sparserec:safe:20260730",
+  "status": "PLAN_ONLY"
+}

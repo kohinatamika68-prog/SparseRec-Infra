@@ -1,0 +1,37 @@
+{
+  "contract_version": "1.0",
+  "mcp_status": "not implemented in the local prototype",
+  "purpose": "MCP 等价工具集成契约，供复赛接入 AgentTeams 和企业系统时适配",
+  "tool_name": "recommendation_experiment_gateway",
+  "protocol": "local Python call / future MCP JSON-RPC adapter",
+  "authentication": {
+    "local_demo": "none; local files only",
+    "future_environment": "short-lived service identity with least privilege"
+  },
+  "input_schema": {
+    "experiment_id": "string",
+    "data_manifest_uri": "string",
+    "baseline_version": "string",
+    "candidate_version": "string",
+    "policy_version": "string",
+    "dry_run": "boolean"
+  },
+  "output_schema": {
+    "trace_id": "string",
+    "status": "PASS | BLOCKED | UNVERIFIABLE",
+    "artifact_uris": "string[]",
+    "human_approval_required": "boolean"
+  },
+  "errors": [
+    "INVALID_SCHEMA",
+    "UNAUTHORIZED",
+    "MISSING_EVIDENCE",
+    "POLICY_VERSION_NOT_FOUND",
+    "IDEMPOTENCY_CONFLICT"
+  ],
+  "idempotency": "experiment_id + policy_version + input manifest SHA-256",
+  "audit": "record caller, tool version, input hash, output hash, timestamp and approval state",
+  "retry": "read-only calls may retry with bounded exponential backoff; release actions never retry without idempotency confirmation",
+  "degradation": "if the external tool is unavailable, retain the stable baseline and mark the experiment UNVERIFIABLE",
+  "mcp_migration": "replace the local adapter boundary with an MCP server while retaining this input/output contract"
+}

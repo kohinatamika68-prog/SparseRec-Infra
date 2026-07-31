@@ -1,0 +1,25 @@
+{
+  "agentteams_mapping": "local reference workflow; see docs/05_AgentTeams映射.md",
+  "data_mode": "synthetic",
+  "production_claim": false,
+  "state": {
+    "agent_count": 6,
+    "agents": [
+      "FeedbackQualityAgent",
+      "LifecycleClassificationAgent",
+      "RecommendationAgent",
+      "CrossTaskEvaluationAgent",
+      "ReleaseGovernanceAgent",
+      "KnowledgeEvidenceAgent"
+    ],
+    "data_mode": "synthetic",
+    "evaluation": "evaluation.json",
+    "experiment_id": "demo-safe-20260730",
+    "experiment_record_count": 1,
+    "gate_decision": "APPROVED_FOR_CANARY",
+    "input_bundle": "synthetic_bundle.json",
+    "next_action": "JOINT_5_PERCENT_CANARY",
+    "pipeline": "SparseRec Infra local reference",
+    "risk_signal": false
+  }
+}
