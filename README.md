@@ -1,5 +1,9 @@
 # SparseRec Infra
 
+[![Tests](https://github.com/kohinatamika68-prog/SparseRec-Infra/actions/workflows/tests.yml/badge.svg)](https://github.com/kohinatamika68-prog/SparseRec-Infra/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
+[![License](https://img.shields.io/badge/License-Apache--2.0-4C8BF5)](LICENSE)
+
 **稀疏反馈推荐治理基座｜GOAI 新智基座 · Agent Infra 初赛代码附件**
 
 > 本仓库是可复现的本地原型。默认数据、预测、排序、指标、5% 灰度分配和回滚动作均为模拟演示，不代表真实生产效果，也不会连接或修改真实流量。
